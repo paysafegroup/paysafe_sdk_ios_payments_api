@@ -1,5 +1,14 @@
 # Change Log
 
+## [3.0.2] - 2026-12-04
+
+_Maintenance release; no API changes._
+
+### Maintenance
+
+- Add **`Package.resolved`** at the repository root to lock Swift Package Manager dependency versions (Braintree **7.14.0** and PayPal transitive packages).
+- CI: use Mint-pinned **xcresultparser 2.3.0** for Sonar coverage export on Xcode 16.2.
+
 ## [3.0.1] - 2026-11-09
 
 _CocoaPods Venmo alignment with Braintree DataCollector._
