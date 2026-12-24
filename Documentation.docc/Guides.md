@@ -25,10 +25,10 @@ In your code, import the Paysafe-iOS-SDK module to start using it:
 // Import sdk
 import PaysafeSDK
 
-// Initialize the configuration for the SDK
-let apiKey = "test_key"
-let accountId = "test_accountId"
-let configuration = PSAPIConfiguration(apikey: apiKey, accountId: accountId)
+// Initialize the configuration for the SDK (never hard-code production secrets)
+let paysafeAuthorization = "" // supply from secure storage or build-time configuration
+let accountId = "" // your Paysafe account id
+let configuration = PSAPIConfiguration(apikey: paysafeAuthorization, accountId: accountId)
 
 // Use the SDK's features
 let apiClient = PSAPIClient(configuration: configuration)

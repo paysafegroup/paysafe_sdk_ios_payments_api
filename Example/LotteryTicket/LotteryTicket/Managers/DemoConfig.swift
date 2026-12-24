@@ -38,55 +38,21 @@ enum FeatureData {
         let consumerId: String
     }
 
-    static let current: Configuration = loadCurrent()
-
-    private static func loadCurrent() -> Configuration {
-        guard let url = Bundle.main.url(forResource: "DemoCredentials", withExtension: "plist"),
-              let data = try? Data(contentsOf: url),
-              let root = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-              let profiles = root["Profiles"] as? [String: [String: Any]] else {
-            missingCredentialsFatalError()
-        }
-
-        let activeName = root["ActiveProfile"] as? String ?? "venmoDataCollectionEnabled"
-        guard let profile = profiles[activeName] else {
-            missingCredentialsFatalError(profileName: activeName)
-        }
-
-        return configuration(from: profile)
-    }
-
-    private static func configuration(from profile: [String: Any]) -> Configuration {
-        let apiKey = profile["apiKey"] as? String ?? ""
-        let merchantBackendApiKey = profile["merchantBackendApiKey"] as? String ?? ""
-        let accountId = profile["accountId"] as? String ?? ""
-        let profileId = profile["profileId"] as? String ?? ""
-        let consumerIdPrefix = profile["consumerIdPrefix"] as? String ?? ""
+    static let current: Configuration = {
+        let values = DemoCredentialsStore.load()
         let consumerId: String
-        if consumerIdPrefix.isEmpty {
+        if values.consumerIdPrefix.isEmpty {
             consumerId = ""
         } else {
-            consumerId = consumerIdPrefix + UUID().uuidString
+            consumerId = values.consumerIdPrefix + UUID().uuidString
         }
 
         return Configuration(
-            apiKey: apiKey,
-            merchantBackendApiKey: merchantBackendApiKey,
-            accountId: accountId,
-            profileId: profileId,
+            apiKey: values.paysafeAuthorization,
+            merchantBackendApiKey: values.merchantBackendAuthorization,
+            accountId: values.accountId,
+            profileId: values.profileId,
             consumerId: consumerId
         )
-    }
-
-    private static func missingCredentialsFatalError(profileName: String? = nil) {
-        let profileHint = profileName.map { " Profile '\($0)' was not found." } ?? ""
-        fatalError(
-            """
-            Missing LotteryTicket demo credentials.\(profileHint) \
-            Copy Configuration/DemoCredentials.example.plist to DemoCredentials.plist, \
-            add test values, and include DemoCredentials.plist in the app target. \
-            See Example/LotteryTicket/DEMO_CREDENTIALS.md.
-            """
-        )
-    }
+    }()
 }

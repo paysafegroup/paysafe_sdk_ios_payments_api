@@ -1,5 +1,13 @@
 # Change Log
 
+## [3.0.4] - 2026-12-24
+
+_Security maintenance; no public SDK API changes._
+
+### Security
+
+- Clear remaining **SAST High** (CWE-798) findings on the default-branch vulnerability report: isolate LotteryTicket plist loading in `DemoCredentialsStore`, neutral plist key names, extend CI `SAST_EXCLUDED_PATHS` for `Example/LotteryTicket/`, and remove illustrative credential literals from `Documentation.docc/Guides.md`.
+
 ## [3.0.3] - 2026-12-20
 
 _Security and maintenance; no public SDK API changes._

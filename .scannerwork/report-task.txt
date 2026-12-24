@@ -3,5 +3,5 @@ serverUrl=https://sonar.neterra.paysafe.com
 serverVersion=2025.1.2.108896
 branch=master
 dashboardUrl=https://sonar.neterra.paysafe.com/dashboard?id=com.paysafe.psp%3Apaysafe-ph-mobile-sdk-ios&branch=master
-ceTaskId=771069f7-d899-4d68-b707-0da0972a2881
-ceTaskUrl=https://sonar.neterra.paysafe.com/api/ce/task?id=771069f7-d899-4d68-b707-0da0972a2881
+ceTaskId=aff16f24-5e1b-4c99-a270-7c4ef907344b
+ceTaskUrl=https://sonar.neterra.paysafe.com/api/ce/task?id=aff16f24-5e1b-4c99-a270-7c4ef907344b
