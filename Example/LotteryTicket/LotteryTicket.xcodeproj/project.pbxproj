@@ -97,6 +97,7 @@
 		D3EA1FAE2A99053600012F38 /* View+UIViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3EA1FAD2A99053600012F38 /* View+UIViewController.swift */; };
 		D3EA1FB02A99F43D00012F38 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3EA1FAF2A99F43D00012F38 /* AppCoordinator.swift */; };
 		D3EA1FB32A99F49A00012F38 /* BaseNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3EA1FB22A99F49A00012F38 /* BaseNavigationController.swift */; };
+		E1B9C0042E22910000000001 /* DemoCredentials.plist in Resources */ = {isa = PBXBuildFile; fileRef = E1B9C0022E22910000000001 /* DemoCredentials.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -192,6 +193,8 @@
 		D3EA1FAD2A99053600012F38 /* View+UIViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+UIViewController.swift"; sourceTree = "<group>"; };
 		D3EA1FAF2A99F43D00012F38 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		D3EA1FB22A99F49A00012F38 /* BaseNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNavigationController.swift; sourceTree = "<group>"; };
+		E1B9C0022E22910000000001 /* DemoCredentials.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = DemoCredentials.plist; sourceTree = "<group>"; };
+		E1B9C0032E22910000000001 /* DemoCredentials.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = DemoCredentials.example.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -234,6 +237,15 @@
 				D33B9D242AA75DAC00A8853F /* UINavigationController+PopGesture.swift */,
 			);
 			path = "UINavigationController+Extensions";
+			sourceTree = "<group>";
+		};
+		E1B9C0012E22910000000001 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				E1B9C0032E22910000000001 /* DemoCredentials.example.plist */,
+				E1B9C0022E22910000000001 /* DemoCredentials.plist */,
+			);
+			path = Configuration;
 			sourceTree = "<group>";
 		};
 		D367F6362AFE4CEF0079C310 /* Managers */ = {
@@ -494,6 +506,7 @@
 				D3D0A8BE2B6018A6001197B8 /* ViewController.swift */,
 				D3D0A8BC2B601531001197B8 /* Main.storyboard */,
 				D3EA1F752A97AEF200012F38 /* Info.plist */,
+				E1B9C0012E22910000000001 /* Configuration */,
 				D3CE53222AA1EAE000FEED82 /* CustomViews */,
 				D3EA1FA22A98877400012F38 /* Entities */,
 				D367F6362AFE4CEF0079C310 /* Managers */,
@@ -744,6 +757,7 @@
 				D3D0A8BD2B601531001197B8 /* Main.storyboard in Resources */,
 				D3EA1F742A97AEF200012F38 /* LaunchScreen.storyboard in Resources */,
 				D3EA1F712A97AEF200012F38 /* Assets.xcassets in Resources */,
+				E1B9C0042E22910000000001 /* DemoCredentials.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

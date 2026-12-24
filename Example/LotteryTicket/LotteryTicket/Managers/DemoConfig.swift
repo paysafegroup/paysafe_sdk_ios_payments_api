@@ -38,29 +38,55 @@ enum FeatureData {
         let consumerId: String
     }
 
-    static let current: Configuration = Self.venmoDataCollectionEnabled
+    static let current: Configuration = loadCurrent()
 
-    static let venmoDataCollectionEnabled: Configuration = .init(
-        apiKey: "T1QtOTc0NjQwOkItcWEyLTAtNjJmNTY2NTAtMC0zMDJkMDIxNDcxY2Q0Y2FlODI2MTRjZTdhZDkxMDNjNDBmNDJhYzNhMDcyYWYwZDUwMjE1MDA4NGRjYWZlM2NjYWMyMGJlNDM4MDQ5M2JlYjAxMmJjNTRlNjI2MTg1",
-        merchantBackendApiKey: "",
-        accountId: "1002784820",
-        profileId: "1953896702662410263",
-        consumerId: "consumerId+\(UUID().uuidString)"
-    )
+    private static func loadCurrent() -> Configuration {
+        guard let url = Bundle.main.url(forResource: "DemoCredentials", withExtension: "plist"),
+              let data = try? Data(contentsOf: url),
+              let root = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+              let profiles = root["Profiles"] as? [String: [String: Any]] else {
+            missingCredentialsFatalError()
+        }
 
-    static let venmoPrizePics: Configuration = .init(
-        apiKey: "T1QtOTE0MzAwOkItcWEyLTAtNjNjODRkYjktMS0zMDJjMDIxNDQ5NzM5NTI4YmIyMWM4NWFjZWRjZWJkMmI0ODI2MjIzZjEzODcxZWEwMjE0MmE0NjQxYTU4Zjk5OTFlZDlmMDRlMDY5OTRkNTViYzk2MTBiYmZkOQ==",
-        merchantBackendApiKey: "",
-        accountId: "1002723680",
-        profileId: "1953896702662410263",
-        consumerId: "consumerId+\(UUID().uuidString)"
-    )
+        let activeName = root["ActiveProfile"] as? String ?? "venmoDataCollectionEnabled"
+        guard let profile = profiles[activeName] else {
+            missingCredentialsFatalError(profileName: activeName)
+        }
 
-    static let savedCards: Configuration = .init(
-        apiKey: "T1QtMjE5OTUwOkItcWEyLTAtNWIzZTIwMTUtMC0zMDJjMDIxNDNmNzQ3MmFmZTQ0ZTM0NzlmZDM1MDllOTI4ZWZjZDNkMzAzMjZiNTQwMjE0MDIwZWI0MjhiODgzOGIxNzRjNTQ4OTFiMmNiYTA3N2RiNzZkMTkxOQ==",
-        merchantBackendApiKey: "dGVzdF9ob3N0ZWQ6Qi1xYTItMC02MDRiM2RiNS0wLTMwMmMwMjE0N2FkYTNjYTQyMGI0N2Q4ZWI5ODEyMjYzZDQ5NGJhOTU3MTRlMTQ0ZDAyMTQwMzgyMWUzYTMzZWJmMmQwMDYyNjgyZWQwNDk1MGM3ZWJjMzE5ZmFm",
-        accountId: "1001234110",
-        profileId: "284f1502-0cad-4256-b5e5-705ed06cfbbd",
-        consumerId: ""
-    )
+        return configuration(from: profile)
+    }
+
+    private static func configuration(from profile: [String: Any]) -> Configuration {
+        let apiKey = profile["apiKey"] as? String ?? ""
+        let merchantBackendApiKey = profile["merchantBackendApiKey"] as? String ?? ""
+        let accountId = profile["accountId"] as? String ?? ""
+        let profileId = profile["profileId"] as? String ?? ""
+        let consumerIdPrefix = profile["consumerIdPrefix"] as? String ?? ""
+        let consumerId: String
+        if consumerIdPrefix.isEmpty {
+            consumerId = ""
+        } else {
+            consumerId = consumerIdPrefix + UUID().uuidString
+        }
+
+        return Configuration(
+            apiKey: apiKey,
+            merchantBackendApiKey: merchantBackendApiKey,
+            accountId: accountId,
+            profileId: profileId,
+            consumerId: consumerId
+        )
+    }
+
+    private static func missingCredentialsFatalError(profileName: String? = nil) {
+        let profileHint = profileName.map { " Profile '\($0)' was not found." } ?? ""
+        fatalError(
+            """
+            Missing LotteryTicket demo credentials.\(profileHint) \
+            Copy Configuration/DemoCredentials.example.plist to DemoCredentials.plist, \
+            add test values, and include DemoCredentials.plist in the app target. \
+            See Example/LotteryTicket/DEMO_CREDENTIALS.md.
+            """
+        )
+    }
 }

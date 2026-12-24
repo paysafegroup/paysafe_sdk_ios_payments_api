@@ -1,5 +1,14 @@
 # Change Log
 
+## [3.0.3] - 2026-12-20
+
+_Security and maintenance; no public SDK API changes._
+
+### Security
+
+- **LotteryTicket demo:** remove hard-coded test API keys from source; load credentials from gitignored `DemoCredentials.plist` (see `Example/LotteryTicket/DEMO_CREDENTIALS.md`).
+- **CI Ruby gems:** update `Gemfile.lock` and pin transitive gems (`activesupport`, `nokogiri` ≥ 1.19.3, `uri`, `jwt`, `faraday`, `addressable`, `rexml`, `json`, and related) for reported High dependency vulnerabilities on the vulnerability report.
+
 ## [3.0.2] - 2026-12-04
 
 _Maintenance release; no API changes._
